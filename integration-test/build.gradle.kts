@@ -16,8 +16,8 @@ val pluginsDir = externalPluginsDir
     .orElse(layout.buildDirectory.dir("plugins").map { it.asFile })
 
 dependencies {
-    testImplementation("io.github.reajason:memshell-party-api:3.2.0-SNAPSHOT")
-    testImplementation("io.github.reajason:memshell-party-core:3.2.0-SNAPSHOT")
+    testImplementation("io.github.reajason:memshell-party-api:3.2.0")
+    testImplementation("io.github.reajason:memshell-party-core:3.3.0-SNAPSHOT")
     testImplementation("io.github.reajason:memshell-party-shelltool-godzilla:3.0.0")
     testImplementation("io.github.reajason:memshell-party-shelltool-command:3.1.0-SNAPSHOT")
     // The plugin's injector template extends ChannelInitializer; the host classloader must be

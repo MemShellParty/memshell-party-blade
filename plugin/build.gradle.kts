@@ -17,8 +17,8 @@ tasks.withType<JavaCompile>().configureEach {
 dependencies {
     // Host-provided at runtime. Bundling these into the plugin would duplicate class identities
     // and put a second copy of the SPI providers on the host classpath.
-    compileOnly("io.github.reajason:memshell-party-api:3.2.0-SNAPSHOT")
-    compileOnly("io.github.reajason:memshell-party-core:3.2.0-SNAPSHOT")
+    compileOnly("io.github.reajason:memshell-party-api:3.2.0")
+    compileOnly("io.github.reajason:memshell-party-core:3.3.0-SNAPSHOT")
     // Pins the two shellTool contracts this plugin advertises. The full host distribution
     // already contains both providers; the plugin only adds the Blade server mapping.
     compileOnly("io.github.reajason:memshell-party-shelltool-godzilla:3.0.0")
@@ -27,7 +27,7 @@ dependencies {
     // needs netty-transport on the plugin classloader. The host full distribution ships it.
     compileOnly(libs.netty.transport)
 
-    testImplementation("io.github.reajason:memshell-party-api:3.2.0-SNAPSHOT")
+    testImplementation("io.github.reajason:memshell-party-api:3.2.0")
     testImplementation(libs.junit.jupiter)
     testRuntimeOnly(libs.junit.platform.launcher)
 }
@@ -41,6 +41,14 @@ tasks.test {
 
 base {
     archivesName.set("memshell-party-blade-plugin")
+}
+
+tasks.processResources {
+    val resourceVersion = project.version.toString()
+    inputs.property("pluginVersion", resourceVersion)
+    filesMatching("META-INF/memshell-party-plugin.properties") {
+        expand("version" to resourceVersion)
+    }
 }
 
 tasks.jar {

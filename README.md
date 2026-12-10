@@ -5,13 +5,13 @@ Adds the Blade framework as a supported server for `memshell-party`. The plugin 
 - Blade version. `2.1.2.RELEASE`.
 - Shell tools. Godzilla and Command.
 - Shell type. `NettyHandler`.
-- Host SDK. `3.2.0-SNAPSHOT`.
+- Host SDK. Core `3.3.0-SNAPSHOT`, API `3.2.0` as declared by the core snapshot POM.
 
 The Godzilla and Command providers and Netty itself already ship in the full `memshell-party` distribution. The plugin only adds the Blade server mapping.
 
-## SDK 3.2.0 integration
+## SDK integration
 
-The plugin targets the 3.2.0 extension points.
+The plugin targets the 3.3.0-SNAPSHOT extension points.
 
 - `getShellPackageName` writes shell classes under `com.hellokaton.blade.mvc.handler`, the same package family as Blade's own handlers.
 - `getMinimumTargetJreVersion` raises every generation request to Java 8, matching the class file version of the compiled templates.
@@ -57,13 +57,15 @@ The test can load the plugin from an external directory instead of the module ou
 
 ```bash
 mkdir -p /tmp/ci-plugin
-cp memshell-blade-plugin-3.2.0.jar /tmp/ci-plugin/
+cp memshell-blade-plugin-1.0.0.jar /tmp/ci-plugin/
 ./gradlew :integration-test:test -Pplugins.dir=/tmp/ci-plugin
 ```
 
 ## CI
 
 `.github/workflows/ci.yml` runs on every push and pull request. It runs the unit tests in `plugin/src/test`, the integration tests, builds the plugin jar, and uploads the `memshell-blade-plugin` artifact.
+
+`.github/workflows/release.yml` publishes a GitHub Release when a version tag is pushed. The tag must match the project version; for example, use `v1.0.0` for project version `1.0.0`. The workflow runs the unit and integration tests, attaches the plugin jar and its SHA-256 checksum, and generates release notes.
 
 ## Injection preconditions
 
